@@ -4,6 +4,9 @@
 //1.import json server
 const jsonServer = require('json-server')
 
+//import cors
+const cors = require("cors");
+
 //2. create an application using json server
 
 const taskManagmentServer= jsonServer.create()
@@ -21,6 +24,7 @@ const middleware= jsonServer.defaults()
 const PORT =process.env.PORT || 3000
 
 //6.use middleware & router (request comes 1st in middleware then pass to router)
+server.use(cors()); //cors
 taskManagmentServer.use(middleware)
 taskManagmentServer.use(serverRouter)
 
